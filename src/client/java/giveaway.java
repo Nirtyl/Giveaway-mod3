@@ -11,6 +11,7 @@ public class Giveaway {
     private final Map<String, String> entries = new LinkedHashMap<>(); // twitchUser -> mcName
     private long endTime;
     private boolean running;
+    public boolean expired() { return running && secondsLeft() == 0; }
 
     public void start() {
         entries.clear();
